@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队协作演示</title>
+<style>
+  body { font: 1rem/1.6 system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  label { display: inline-flex; align-items: center; gap: .5rem; }
+  button, input, select, textarea { font: inherit; }
+  button { margin-inline-start: .3rem; }
+  #workspace p, #workspace li { overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>团队协作演示</h1>
+  <div id="workspace"></div>
+</main>
+<script type="module">
+  import { createState } from './model.mjs'
+  import { createStore } from './actions.mjs'
+  import { mountWorkspace } from './components.mjs'
+
+  const state = createState([
+    { id: 'member-1', name: '大主管', role: '大主管' },
+    { id: 'member-2', name: '写手', role: '员工' },
+    { id: 'member-3', name: '调研员', role: '员工' },
+    { id: 'member-4', name: '工程师', role: '员工' },
+  ], [
+    { id: 'task-1', title: '整理通用示例', assigneeId: 'member-2', status: 'active' },
+  ])
+  mountWorkspace(document.querySelector('#workspace'), createStore(state))
+</script>
+</html>
